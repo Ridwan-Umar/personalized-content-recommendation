@@ -1,0 +1,44 @@
+model:
+  name: "neural_recommender_v1"
+  embedding_dim: 64
+  hidden_layers: [128, 64, 32]
+  dropout: 0.2
+  activation: "relu"
+
+training:
+  epochs: 20
+  batch_size: 1024
+  learning_rate: 0.001
+  weight_decay: 1.0e-5
+  patience: 5               # early stopping patience
+  device: "auto"            # auto | cpu | cuda
+  random_seed: 42
+
+data:
+  interaction_table: "interactions"
+  user_table: "users"
+  item_table: "items"
+  min_user_interactions: 5  # filter cold users
+  min_item_interactions: 3  # filter cold items
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+
+candidate_generation:
+  strategy: "ensemble"
+  top_k_per_strategy: 50
+  final_top_k: 200
+
+segmentation:
+  n_clusters: 10
+  random_state: 42
+  n_init: 10
+
+evaluation:
+  k_values: [5, 10, 20, 50]
+  metrics: ["precision", "recall", "ndcg", "hit_rate", "mrr"]
+
+output:
+  model_dir: "models/"
+  embeddings_dir: "data/embeddings/"
+  reports_dir: "reports/"
